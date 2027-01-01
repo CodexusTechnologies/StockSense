@@ -1,148 +1,148 @@
 1
-00:00:00,750 --> 00:00:03,730
+00:00:00,750 --> 00:00:03,763
 Somewhere in a storeroom,
 a box just left the shelf.
 
 2
-00:00:04,150 --> 00:00:05,864
+00:00:03,813 --> 00:00:05,060
 Nobody wrote it down.
 
 3
-00:00:07,416 --> 00:00:10,555
+00:00:06,650 --> 00:00:09,922
 Most small businesses still
 count their stock by hand.
 
 4
-00:00:10,935 --> 00:00:13,151
+00:00:09,972 --> 00:00:12,261
 So a missing zip stops a sewing line.
 
 5
-00:00:13,451 --> 00:00:15,777
+00:00:12,311 --> 00:00:14,291
 Medicine passes its expiry date.
 
 6
-00:00:16,077 --> 00:00:18,422
-And losses only show up weeks later.
+00:00:14,341 --> 00:00:16,629
+And losses only show up, weeks later.
 
 7
-00:00:19,983 --> 00:00:21,368
+00:00:18,216 --> 00:00:19,302
 This is StockSense.
 
 8
-00:00:21,768 --> 00:00:23,789
+00:00:19,352 --> 00:00:21,156
 Every bin knows what it holds.
 
 9
-00:00:26,050 --> 00:00:28,374
+00:00:23,450 --> 00:00:25,722
 Each bin stands on a weighing platform.
 
 10
-00:00:28,674 --> 00:00:33,446
+00:00:25,772 --> 00:00:30,367
 A load cell senses the weight, and a
 controller turns it into an exact count.
 
 11
-00:00:33,786 --> 00:00:36,186
+00:00:30,417 --> 00:00:32,690
 One controller looks after three bins.
 
 12
-00:00:37,750 --> 00:00:41,529
+00:00:34,283 --> 00:00:37,519
 Inside is our own circuit
 board, designed in Sri Lanka.
 
 13
-00:00:41,869 --> 00:00:47,589
+00:00:37,569 --> 00:00:43,613
 It reads the scales up to eighty times a second, and
 it checks staff cards, temperature and humidity.
 
 14
-00:00:49,149 --> 00:00:52,472
+00:00:45,216 --> 00:00:48,768
 Open the dashboard, and you see
 your shelves as they really are.
 
 15
-00:00:52,832 --> 00:00:54,251
+00:00:48,818 --> 00:00:49,555
 Watch bin A1.
 
 16
-00:00:54,591 --> 00:00:59,031
+00:00:49,605 --> 00:00:54,226
 Eight strips are taken, with a staff card,
-and the count drops in under a second.
+and the count drops, in under a second.
 
 17
-00:01:00,583 --> 00:01:03,368
-Now someone takes sixty masks, without a card.
+00:00:55,816 --> 00:00:58,418
+Now, someone takes sixty masks without a card.
 
 18
-00:01:03,708 --> 00:01:08,614
+00:00:58,468 --> 00:01:03,376
 The node raises the alarm at the shelf, and
 an alert appears on the manager's screen.
 
 19
-00:01:10,149 --> 00:01:12,667
+00:01:04,983 --> 00:01:07,509
 When the power fails, the battery takes over.
 
 20
-00:01:12,967 --> 00:01:18,359
+00:01:07,559 --> 00:01:13,006
 When the internet fails, the node keeps counting,
 and stores more than eleven thousand records.
 
 21
-00:01:18,719 --> 00:01:21,926
+00:01:13,056 --> 00:01:16,212
 In our test, ten thousand
 records were sent afterwards.
 
 22
-00:01:22,326 --> 00:01:23,827
+00:01:16,262 --> 00:01:17,243
 Not one was lost.
 
 23
-00:01:25,383 --> 00:01:27,366
+00:01:18,849 --> 00:01:20,455
 StockSense also looks ahead.
 
 24
-00:01:27,706 --> 00:01:34,231
+00:01:20,505 --> 00:01:27,019
 It learns how fast each item is used, shows the day it
 will run out, and suggests when to order, and how much.
 
 25
-00:01:35,783 --> 00:01:40,715
+00:01:28,616 --> 00:01:33,146
 Your team can use it in English, Sinhala
 or Tamil, on a computer or on a phone.
 
 26
-00:01:42,250 --> 00:01:45,249
+00:01:34,750 --> 00:01:37,574
 Storage temperature and
 humidity are on record.
 
 27
-00:01:45,589 --> 00:01:49,233
+00:01:37,624 --> 00:01:41,060
 And one report shows stock,
 usage and losses, in rupees.
 
 28
-00:01:50,783 --> 00:01:54,001
+00:01:42,650 --> 00:01:45,578
 The software is complete,
 and tested from end to end.
 
 29
-00:01:54,341 --> 00:01:58,234
+00:01:45,628 --> 00:01:49,455
 The board and the housing are
 designed, and ready for a first batch.
 
 30
-00:01:58,614 --> 00:02:00,304
+00:01:49,505 --> 00:01:50,859
 Next comes a real shelf.
 
 31
-00:02:01,849 --> 00:02:02,993
+00:01:52,450 --> 00:01:53,124
 StockSense.
 
 32
-00:02:03,393 --> 00:02:07,625
+00:01:53,174 --> 00:01:56,881
 From CT Electronics, a division
 of Codexus Technologies.
 
 33
-00:02:08,045 --> 00:02:10,192
+00:01:56,931 --> 00:01:58,990
 Designed and made in Sri Lanka.
