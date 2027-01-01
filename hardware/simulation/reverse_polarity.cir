@@ -1,0 +1,17 @@
+* A reversed 5 V supply on J2: rev B MOSFET orientation against rev A
+.model AO3401A VDMOS(pchan Rd=18m Rs=10m Vto=-0.9 Kp=18 Rg=6 Cgs=650p Is=5p Rb=20m)
+VS in 0 PWL(0 0 1m -5)
+* rev B: drain to input
+M1 in gb loadb AO3401A
+RG1 gb 0 10k
+RLB loadb 0 50
+* rev A: source to input
+M2 loada ga in AO3401A
+RG2 ga 0 10k
+RLA loada 0 50
+.control
+tran 10u 5m
+meas tran revB_load find v(loadb) at=4m
+meas tran revA_load find v(loada) at=4m
+.endc
+.end

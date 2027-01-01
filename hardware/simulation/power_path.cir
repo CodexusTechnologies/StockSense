@@ -1,0 +1,39 @@
+* StockSense rev B power path: input fails at 10 ms and returns at 60 ms
+* Run: ngspice -b power_path.cir
+.param Pload=2.5
+.model AO3401A VDMOS(pchan Rd=18m Rs=10m Vto=-0.9 Kp=18 Rg=6 Cgdmax=250p Cgdmin=60p Cgs=650p Cjo=150p Is=5p Rb=20m)
+.model SS34 D(Is=2u Rs=40m N=1.05 Cjo=250p)
+.model SMAJ5 D(Is=1n Rs=0.1 BV=6.8 IBV=10m)
+* supply with 50 mohm source and cable resistance; 1 us fall
+VS src 0 PWL(0 0 1m 5.1 10m 5.1 10.001m 0 60m 0 60.05m 5.1)
+S1 src vusb ctl 0 SW1
+.model SW1 SW(Ron=0.08 Roff=1Meg Vt=0.5)
+VC ctl 0 PWL(0 1 10m 1 10.0001m 0 59.9m 0 60m 1)
+RF vusb vf 0.06
+D1 0 vf SMAJ5
+* Q1 reverse polarity: drain = input, source = load
+M1 vf g1 vin AO3401A
+R3 g1 0 10k
+C1 vin 0 10u
+R7 vin 0 10k
+R16 vin 0 20k
+* D2 and Q2 load sharing
+D2 vin vsys SS34
+VB batc 0 3.6
+RB batc vbat 0.12
+C2 vbat 0 10u
+M2 vbat vin vsys AO3401A
+C3 vsys 0 22u
+* Boost converter and everything behind it, as a constant-power load (starts at 3 ms)
+B1 vsys 0 I = (time>3m) ? {Pload}/0.88/max(V(vsys),1.5) : 0
+.control
+tran 2u 80m
+meas tran vsys_mains find v(vsys) at=9.9m
+meas tran vsys_min min v(vsys) from=10m to=59m
+meas tran t_min when v(vsys)=3.3 fall=1
+meas tran vsys_batt find v(vsys) at=55m
+meas tran i_batt_mains find i(VB) at=9.9m
+meas tran vsys_back find v(vsys) at=79m
+wrdata power_path.csv v(vin) v(vsys) v(vbat)
+.endc
+.end

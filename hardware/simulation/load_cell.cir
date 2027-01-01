@@ -1,0 +1,22 @@
+* Load cell and input filter: 1 kohm bridge, 2 mV/V, full load, with 50 Hz and 500 kHz interference
+.param d=0.002
+VEX avdd 0 3.3
+R1 avdd sp {1000*(1-d)}
+R2 sp 0 {1000*(1+d)}
+R3 avdd sn {1000*(1+d)}
+R4 sn 0 {1000*(1-d)}
+IN1 0 sp AC 1u
+RA sp ip 100
+RB sn im 100
+CF ip im 100n
+.control
+op
+print v(ip,im)
+ac dec 50 1 10Meg
+let g = db(v(ip)-v(im))
+let drop = g-g[0]
+meas ac f3db when drop=-3.01 fall=1
+meas ac att_50 find drop at=50
+meas ac att_500k find drop at=500k
+.endc
+.end

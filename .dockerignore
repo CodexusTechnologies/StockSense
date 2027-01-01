@@ -1,0 +1,10 @@
+.git
+**/node_modules
+**/dist
+**/__pycache__
+**/build
+**/.pio
+docs
+hardware
+media
+.env

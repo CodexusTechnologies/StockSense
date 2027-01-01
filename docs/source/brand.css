@@ -1,0 +1,4 @@
+@font-face{font-family:Barlow;font-weight:400;src:url(../../web/node_modules/@fontsource/barlow/files/barlow-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:600;src:url(../../web/node_modules/@fontsource/barlow/files/barlow-latin-600-normal.woff2)}
+@font-face{font-family:BC;font-weight:600;src:url(../../web/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;font-family:Barlow,"Noto Sans Sinhala","Noto Sans Tamil",sans-serif;color:#12262e;-webkit-print-color-adjust:exact}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:BC,sans-serif;font-weight:600;line-height:1.1}

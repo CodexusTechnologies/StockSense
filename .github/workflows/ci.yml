@@ -1,0 +1,49 @@
+name: checks
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  firmware:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib qemu-system-arm
+      - run: make -C firmware test sanitize
+      - run: make -C firmware/stm32 all qemu
+      - run: pip install platformio && pio run -d firmware -e node
+  server:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: stocksense, POSTGRES_PASSWORD: stocksense, POSTGRES_DB: stocksense_test }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends mosquitto && sudo systemctl stop mosquitto
+      - run: make -C firmware lib
+      - run: pip install -r backend/requirements.txt pytest aiosmtpd websockets ruff
+      - run: ruff check --select E,F,W,B --ignore E501,B008,E731,B905 backend/app simulator
+      - run: python -m pytest -q
+        working-directory: backend
+  dashboard:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run build
+        working-directory: web
+  hardware:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends kicad kicad-symbols kicad-footprints
+      - run: /usr/bin/python3 check_design.py
+        working-directory: hardware/pcb

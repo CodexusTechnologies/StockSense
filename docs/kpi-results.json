@@ -1,0 +1,36 @@
+{
+  "date": "2027-01-01",
+  "signal_chain_worst_error_pct": 0.311,
+  "local_alarm_ms": 48,
+  "offline_capacity_records": 11200,
+  "firmware_checks": "35606 checks, 0 failed",
+  "runout_forecast": {
+    "items": 90,
+    "mean_error_pct": 7.6,
+    "worst_pct": 47.5,
+    "inside_range_pct": 96,
+    "by_pattern": {
+      "retail": 8.4,
+      "factory": 4.4,
+      "export": 9.9
+    },
+    "models_chosen": {
+      "holt_winters": 53,
+      "gradient_boosting": 20,
+      "moving_average": 8,
+      "exponential_smoothing": 9
+    }
+  },
+  "event_to_dashboard_s": {
+    "n": 20,
+    "median": 0.8,
+    "worst": 0.8
+  },
+  "offline_backlog": {
+    "records": 10001,
+    "dropped": 0,
+    "seconds": 12.4,
+    "per_second": 807,
+    "rejected": 0
+  }
+}
