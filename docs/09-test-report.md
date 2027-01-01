@@ -33,6 +33,7 @@ Date: 1 January 2027. All results below were produced by running the software in
 | Schematic, board and firmware agree | 279 pins, 60 nets | no difference |
 | KiCad design rule check | whole board | 0 errors, 0 unconnected, 1 intended warning |
 | Housing | 4 parts | closed solids, no collision |
+| Full Docker installation with TimescaleDB and five simulated nodes, on GitHub's servers | 1 run | passed |
 | Dashboard | 15 views in 3 languages, light, dark and phone | no script errors, no sideways scrolling |
 
 The ESP32 emulator sometimes needs a second start: its flash emulation trips a check in the chip maker's start-up code before our code runs. The test script retries.
@@ -53,8 +54,6 @@ Removal with and without a card. Low, empty and refilled. Bulk removal. Network 
 
 ## Not verified
 
-- The Docker images could not be built here, because the image registry was out of reach. The compose file was checked for validity, and every service was run directly, outside Docker.
-- TimescaleDB was not available. Tests ran on plain PostgreSQL 16. The server uses TimescaleDB when it finds it.
 - Real SMS, WhatsApp and e-mail accounts.
 - Wi-Fi set-up, RFID, display and over-the-air update on a real ESP32.
 - The Wokwi circuit was written but not opened in Wokwi.
