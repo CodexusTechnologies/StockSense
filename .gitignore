@@ -1,0 +1,16 @@
+.env
+deploy/certs/
+backend/data/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+firmware/build/
+.pio/
+.venv/
+*.kicad_prl
+hardware/pcb/logs/
+fp-info-cache
+hardware/simulation/*.csv
+!hardware/simulation/power_budget.csv

@@ -1,0 +1,3 @@
+case,mA at 3.3 V,mA at 5.1 V,W from cell,hours
+normal,85.0,97.0,0.56,27.4
+worst case,159.9,177.9,1.03,14.9

@@ -1,0 +1,12 @@
+# Private certificate made by make_certs.sh. For a public domain, replace this
+# block with `stock.example.lk { reverse_proxy api:8000 }` and publish ports 80
+# and 443: Caddy then gets and renews a public certificate by itself.
+{
+	auto_https off
+}
+:8443 {
+	tls /certs/server.crt /certs/server.key
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy api:8000
+}

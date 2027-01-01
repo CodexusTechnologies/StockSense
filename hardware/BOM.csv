@@ -1,0 +1,57 @@
+Reference,Qty,Value,Description,Part number,Footprint,Unit LKR,Total LKR
+J1,1,USB-C 5V,USB-C power receptacle,USB4125-GF-A,USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal,180,180
+"R1, R2",2,5.1k,Resistor 1 % 0805,,R_0805_2012Metric,5,10
+J2,1,5V DC IN,"Alternative 5 V input, screw terminal","MKDS 1,5/2-5,08","TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",60,60
+F1,1,1.5A,Resettable fuse 1.5 A hold,nSMD150,Fuse_1206_3216Metric,35,35
+D1,1,SMAJ5.0A,"TVS diode, 5 V, unidirectional",SMAJ5.0A,D_SMA,45,45
+Q1,1,AO3401A,"P-MOSFET, reverse-polarity protection",AO3401A,SOT-23,35,35
+"R3, R9, R16, R17, R22, R23, R27",7,10k,Resistor 1 % 0805,,R_0805_2012Metric,5,35
+"C1, C2, C7, C10, C20, C30",6,10u,Ceramic capacitor X5R 1206,,C_1206_3216Metric,25,150
+U2,1,TP4056,Li-ion linear charger,TP4056,SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias,60,60
+R4,1,2k,Charge current 600 mA,,R_0805_2012Metric,5,5
+R5,1,5.76k,"Cell temperature window, upper",,R_0805_2012Metric,5,5
+R6,1,150k,"Cell temperature window, lower",,R_0805_2012Metric,5,5
+J3,1,BATTERY,Protected 1S2P Li-ion pack with 10k NTC,B3B-PH-K-S,JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,30,30
+"D2, D3",2,SS34,Schottky diode 40 V 3 A,SS34,D_SMA,30,60
+Q2,1,AO3401A,"P-MOSFET, battery load switch",AO3401A,SOT-23,35,35
+R7,1,10k,Turns Q2 on when the input disappears,,R_0805_2012Metric,5,5
+U3,1,MT3608,Boost converter 1.2 MHz,MT3608,SOT-23-6,55,55
+L1,1,10u,Shielded inductor 10 uH 2 A,NR5040T100M,L_Taiyo-Yuden_NR-50xx_HandSoldering,65,65
+R8,1,75k,Resistor 1 % 0805,,R_0805_2012Metric,5,5
+"C3, C4, C5",3,22u,Ceramic capacitor X5R 1206,,C_1206_3216Metric,30,90
+C6,1,470u,"Electrolytic 10 V low ESR, Wi-Fi bursts",,CP_Radial_D8.0mm_P3.50mm,40,40
+U1,1,ESP32-DevKitC V4,"ESP32 module, 38 pin, 4 MB flash",ESP32-DevKitC-32E,ESP32-DevKitC,1950,1950
+"C8, C11, C12, C13, C14, C21, C22, C23, C24, C31, C32, C33, C34, C15, C16, C17, C18, C19",18,100n,Ceramic capacitor X7R 0805,,C_0805_2012Metric,10,180
+"U11, U12, U13",3,HX711,24-bit load-cell converter,HX711,SOP-16_3.9x9.9mm_P1.27mm,140,420
+J11,1,LOAD CELL 1,"Load cell: E+, E-, S-, S+",B4B-XH-A,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,25,25
+"FB1, FB2, FB3",3,600R,Ferrite bead 600 ohm at 100 MHz,BLM21PG601,L_0805_2012Metric,12,36
+"R10, R11, R20, R21, R30, R31",6,100,Resistor 1 % 0805,,R_0805_2012Metric,5,30
+J12,1,LOAD CELL 2,"Load cell: E+, E-, S-, S+",B4B-XH-A,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,25,25
+J13,1,LOAD CELL 3,"Load cell: E+, E-, S-, S+",B4B-XH-A,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,25,25
+R12,1,10k,Keeps the converters awake during reset,,R_0805_2012Metric,5,5
+R13,1,10k,10 SPS by default,,R_0805_2012Metric,5,5
+J4,1,RFID RC522,Socket for RC522 reader,,PinSocket_1x08_P2.54mm_Vertical,45,45
+J5,1,OLED,Socket for 0.96 in OLED,,PinSocket_1x04_P2.54mm_Vertical,25,25
+J6,1,SHT30,SHT30 climate probe,B4B-XH-A,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,25,25
+J7,1,EXPANSION,"Serial port and two spare pins (GSM, barcode)",,PinHeader_1x08_P2.54mm_Vertical,20,20
+"R14, R15",2,4.7k,Resistor 1 % 0805,,R_0805_2012Metric,5,10
+"R18, R19",2,100k,Resistor 1 % 0805,,R_0805_2012Metric,5,10
+SW1,1,TARE / SETUP,Push button 6 mm,,SW_PUSH_6mm_H5mm,20,20
+"R24, R25, R26",3,1k,Resistor 1 % 0805,,R_0805_2012Metric,5,15
+D4,1,GREEN,Status LED green,,LED_0805_2012Metric,12,12
+D5,1,RED,Status LED red,,LED_0805_2012Metric,12,12
+Q3,1,BC847,NPN transistor,BC847C,SOT-23,15,15
+BZ1,1,5V active,Active buzzer 5 V,,Buzzer_12x9.5RM7.6,50,50
+D6,1,1N4148W,Flyback diode,1N4148W,D_SOD-123,10,10
+,1,,"Load cell, single point, 5 kg, 2 mV/V (20 kg: LKR 1,150. 50 kg: LKR 2,400)",,off board,950,950
+,1,,RC522 RFID reader with tag and card,,off board,320,320
+,1,,SHT30 climate probe module,,off board,450,450
+,1,,"0.96 in OLED display, I2C",,off board,480,480
+,2,,18650 Li-ion cell 2600 mAh (1S2P pack),,off board,650,1300
+,1,,1S protection board with 10k NTC,,off board,120,120
+,1,,5 V 2 A USB-C supply,,off board,650,650
+,1,,"PCB, 100 x 100 mm, 2 layers, batch of 5 (Includes shipping share)",,off board,800,800
+,1,,"3D-printed enclosure and platform, PETG, about 350 g",,off board,1750,1750
+,1,,"Screws, standoffs, gasket, cable",,off board,250,250
+,,,Parts on the board,,,,3980
+,,,"Complete node, one weighing channel",,,,11050

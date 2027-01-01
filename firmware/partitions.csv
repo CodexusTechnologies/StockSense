@@ -1,0 +1,9 @@
+# Name,    Type, SubType,  Offset,   Size
+# Two 1.56 MB application slots for over-the-air updates, plus 704 KB of raw
+# flash for the offline queue (11,264 records of 64 bytes).
+nvs,       data, nvs,      0x9000,   0x5000
+otadata,   data, ota,      0xe000,   0x2000
+app0,      app,  ota_0,    0x10000,  0x190000
+app1,      app,  ota_1,    0x1A0000, 0x190000
+queue,     data, 0x40,     0x330000, 0xB0000
+coredump,  data, coredump, 0x3E0000, 0x10000
