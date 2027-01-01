@@ -47,3 +47,31 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends kicad kicad-symbols kicad-footprints
       - run: /usr/bin/python3 check_design.py
         working-directory: hardware/pcb
+  docker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install as a customer would, with the demo nodes
+        run: |
+          ./deploy/setup.sh localhost
+          docker compose build -q
+          docker compose --profile demo up -d
+      - name: Demo nodes report through the whole chain
+        run: |
+          . ./.env 2>/dev/null || true
+          P=$(grep ^SS_DEMO_PASSWORD .env | cut -d= -f2)
+          api() { curl -sS --fail --cacert deploy/certs/ca.crt "https://localhost:8443/api/v1$1" "${@:2}"; }
+          for i in $(seq 60); do
+            T=$(api /auth/login -H 'Content-Type: application/json' -d "{\"email\":\"viewer@demo.lk\",\"password\":\"$P\"}" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])' 2>/dev/null) && break
+            sleep 5
+          done
+          for i in $(seq 24); do
+            N=$(api /devices -H "Authorization: Bearer $T" | python3 -c 'import json,sys; print(sum(d["online"] and d["rssi"] is not None for d in json.load(sys.stdin)))')
+            echo "$N nodes online"; [ "$N" = 5 ] && break; sleep 5
+          done
+          api /health; echo
+          curl -sS --fail --cacert deploy/certs/ca.crt https://localhost:8443/ | grep -q '<title>StockSense</title>'
+          docker compose exec -T db psql -U stocksense -tAc "SELECT count(*) FROM timescaledb_information.hypertables" | tee /tmp/h
+          [ "$N" = 5 ] && [ "$(cat /tmp/h)" = 2 ]
+      - if: failure()
+        run: docker compose --profile demo ps -a; docker compose --profile demo logs --tail 60
